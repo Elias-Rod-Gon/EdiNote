@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EdiNote - Públicas</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <span>Notas públicas</span>
+    <nav>
+      <a href="dashboard.html">Mis notas</a>
+      <a href="login.html">Entrar</a>
+    </nav>
+  </header>
+
+  <main>
+    <form id="form-filtros" class="buscador">
+      <input type="search" id="q" placeholder="Texto en título o contenido">
+      <input type="email" id="filtro-autor" placeholder="Autor (email)">
+      <input type="date" id="filtro-desde" title="Creadas desde">
+      <input type="date" id="filtro-hasta" title="Creadas hasta">
+      <input type="text" id="filtro-etiqueta" placeholder="Etiqueta">
+      <select id="filtro-orden">
+        <option value="recientes">Más recientes</option>
+        <option value="antiguas">Más antiguas</option>
+        <option value="calificacion">Mejor calificadas</option>
+      </select>
+      <button type="submit">Buscar</button>
+    </form>
+
+    <p id="mensaje"></p>
+    <div id="lista-publicas"></div>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="publicas.js"></script>
+</body>
+</html>

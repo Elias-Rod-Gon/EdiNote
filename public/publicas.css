@@ -1,0 +1,219 @@
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+:root {
+  --verde: #2d6a4f;
+  --verde-claro: #40916c;
+  --verde-oscuro: #1b4332;
+  --rojo: #b23a48;
+  --rojo-claro: #d1495b;
+  --rojo-oscuro: #7a2530;
+  --fondo: #f5f5f0;
+  --blanco: #ffffff;
+  --texto: #222222;
+  --gris: #666666;
+  --borde: #dcdcd4;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+/* ---------- Encabezado ---------- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 20px;
+  background: var(--blanco);
+  border-bottom: 1px solid var(--borde);
+}
+
+header nav {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+header a {
+  color: var(--verde);
+  text-decoration: none;
+  font-weight: 500;
+}
+header a:hover { text-decoration: underline; }
+
+/* ---------- Layout ---------- */
+main {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 0 16px;
+}
+
+.caja {
+  max-width: 380px;
+  margin: 60px auto;
+  background: var(--blanco);
+  padding: 28px;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.caja h1 {
+  margin: 0 0 4px;
+  color: var(--verde);
+  text-align: center;
+}
+
+.caja h2 {
+  margin: 0 0 16px;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.caja p {
+  text-align: center;
+  color: var(--gris);
+  font-size: 0.95rem;
+}
+
+/* ---------- Formularios ---------- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.buscador {
+  flex-direction: row;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.buscador input { flex: 1; min-width: 200px; }
+
+input, select, textarea, button {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid #c8c8c0;
+  border-radius: 6px;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--verde-claro);
+  box-shadow: 0 0 0 3px rgba(64, 145, 108, 0.2);
+}
+
+input:disabled, select:disabled, textarea:disabled {
+  background: #efefea;
+  color: var(--gris);
+}
+
+textarea {
+  resize: vertical;
+  white-space: pre-wrap;
+  min-height: 200px;
+}
+
+/* ---------- Botones ---------- */
+button {
+  background: var(--verde);
+  color: var(--blanco);
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.15s, transform 0.05s, opacity 0.15s;
+}
+
+button:hover { background: var(--verde-claro); }
+
+button:active {
+  background: var(--verde-oscuro);
+  transform: scale(0.97);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+
+button.peligro { background: var(--rojo); }
+button.peligro:hover { background: var(--rojo-claro); }
+button.peligro:active { background: var(--rojo-oscuro); }
+
+.acciones {
+  display: flex;
+  gap: 10px;
+}
+
+/* ---------- Tarjetas de notas ---------- */
+.tarjeta {
+  display: block;
+  background: var(--blanco);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--verde);
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.tarjeta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.tarjeta h2 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+}
+
+.tarjeta small {
+  color: var(--gris);
+  font-size: 0.85rem;
+}
+
+.contenido {
+  white-space: pre-wrap;
+  color: #333;
+  margin-top: 8px;
+}
+
+/* ---------- Editor compartir ---------- */
+#seccion-compartir {
+  margin-top: 24px;
+  background: var(--blanco);
+  padding: 18px;
+  border-radius: 10px;
+  border: 1px solid var(--borde);
+}
+
+#seccion-compartir h2 {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+}
+
+/* ---------- Mensajes ---------- */
+#mensaje {
+  min-height: 1.2em;
+  margin: 10px 0 0;
+  color: var(--rojo);
+  font-size: 0.95rem;
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 500px) {
+  .caja { margin: 30px 16px; padding: 20px; }
+  .acciones { flex-direction: column; }
+  header { padding: 10px 14px; }
+}

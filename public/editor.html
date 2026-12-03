@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EdiNote - Nota</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a href="dashboard.html">← Mis notas</a>
+  </header>
+
+  <main>
+    <form id="form-nota">
+      <input type="text" id="titulo" placeholder="Título" required>
+      <select id="visibilidad">
+        <option value="privada">Privada</option>
+        <option value="publica">Pública</option>
+      </select>
+      <input type="text" id="etiquetas" placeholder="Etiquetas separadas por coma (escuela, trabajo)">
+      <textarea id="contenido" rows="18" placeholder="Escribe tu nota..."></textarea>
+      <div class="acciones">
+        <button type="submit" id="btn-guardar">Guardar</button>
+        <button type="button" id="btn-borrar" class="peligro" hidden>Borrar</button>
+      </div>
+    </form>
+
+    <section id="seccion-compartir" hidden>
+      <h2>Compartir</h2>
+      <form id="form-compartir">
+        <input type="email" id="email-compartir" placeholder="Email de la persona" required>
+        <button type="submit">Compartir</button>
+      </form>
+    </section>
+
+    <p id="mensaje"></p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

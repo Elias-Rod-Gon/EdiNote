@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EdiNote - Mis notas</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <span id="saludo"></span>
+    <nav>
+      <a href="publicas.html">Públicas</a>
+      <button id="btn-nueva">Nueva nota</button>
+      <button id="btn-salir" class="peligro">Salir</button>
+    </nav>
+  </header>
+
+  <main>
+    <form id="form-buscar" class="buscador">
+      <input type="search" id="q" placeholder="Texto en título o contenido">
+
+      <select id="filtro-vis">
+        <option value="">Visibilidad: todas</option>
+        <option value="privada">Privadas</option>
+        <option value="publica">Públicas</option>
+      </select>
+
+      <input type="email" id="filtro-autor" placeholder="Autor (email)">
+
+      <input type="date" id="filtro-desde" title="Creadas desde">
+      <input type="date" id="filtro-hasta" title="Creadas hasta">
+
+      <input type="text" id="filtro-etiqueta" placeholder="Etiqueta">
+
+      <select id="filtro-orden">
+        <option value="recientes">Más recientes</option>
+        <option value="antiguas">Más antiguas</option>
+      </select>
+
+      <button type="submit">Buscar</button>
+    </form>
+
+    <p id="mensaje"></p>
+    <div id="lista-notas"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
